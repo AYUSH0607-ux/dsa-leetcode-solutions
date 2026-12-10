@@ -1,0 +1,15 @@
+class Solution:
+    def getSumAbsoluteDifferences(self, nums: List[int]) -> List[int]:
+        total=sum(nums)
+        arr=[]
+        total=sum(nums)
+        left_sum=0
+        for j,i in enumerate((nums)):
+            right_sum=total-left_sum-i
+            arr_left_sum=i*j-left_sum
+            arr_right_sum=right_sum-i*(len(nums)-j-1)
+            arr.append(arr_left_sum+arr_right_sum)
+            left_sum+=i
+            
+            
+        return arr
