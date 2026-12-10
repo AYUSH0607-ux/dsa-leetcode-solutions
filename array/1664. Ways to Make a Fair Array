@@ -1,0 +1,21 @@
+class Solution:
+    def waysToMakeFair(self, nums: list[int]) -> int:
+        count=0
+        total_even=sum(nums[::2])
+        total_odd=sum(nums[1::2])
+        left_even=0
+        left_odd=0
+        for i,x in enumerate(nums):
+            if i%2==0:
+                right_even=total_even-left_even-x
+                right_odd=total_odd-left_odd
+            else:
+                right_even=total_even-left_even
+                right_odd=total_odd-left_odd-x
+            if left_even+right_odd==right_even+left_odd:
+                count+=1
+            if i%2==0:
+                left_even+=x
+            else:
+                left_odd+=x
+        return count
