@@ -1,0 +1,19 @@
+class Solution:
+    def matrixBlockSum(self, mat: list[list[int]], k: int) -> list[list[int]]:
+        m=len(mat)
+        n=len(mat[0])
+        p=[[0]*(n+1) for _ in range(m+1)]
+        for i in range(m):
+            for j in range(n):
+                p[i+1][j+1]=mat[i][j]+p[i][j+1]+p[i+1][j]-p[i][j]
+        
+        ans=[[0]*(n) for _ in range(m)]
+        for i in range(m):
+            for j in range(n):
+                r1,c1=max(0,i-k),max(0,j-k)
+                r2,c2=min(m,i+k+1),min(n,j+1+k)
+                ans[i][j]=p[r1][c1]+p[r2][c2]-p[r1][c2]-p[r2][c1]
+        return ans        
+        
+
+            
